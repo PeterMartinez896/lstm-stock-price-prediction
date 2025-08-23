@@ -1,4 +1,3 @@
-#in train_model() i would like to define a list called loss
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -170,66 +169,6 @@ def main_func():
 
 if __name__ == '__main__':
     main_func()
-
-
-
-'''
-
-
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-
-    data_dict = stock_data 
-
-    train_data, test_data = get_data(data_dict, 
-                                     Configuration.BATCH_SIZE, 
-                                     Configuration.TEST_SIZE,
-                                     Configuration.SEQUENCE_LENGTH,
-                                     Configuration.TARGET_COL)
-
-    
-    
-    loss_f = nn.MSELoss()
-    optimizer = optim.AdamW(model.parameters(), lr=Configuration.LEARNING_RATE, weight_decay=0.01)
-
-    batches_train = train_model(model,
-                train_data,
-                loss_f,
-                optimizer,
-                Configuration.NUM_EPOCHS,
-                device)
-    
-    test_loss, batches_test = eval_model(model, test_data, loss_f, device)
-    
-    torch.save(model.state_dict(), 'stock_lstm.pth')
-
-    plt.figure(figsize=(12, 5))
-
-    plt.subplot(1, 2, 1)
-    plt.plot(batches_train, label='Training Loss')
-    plt.xlabel('Epoch')
-    plt.ylabel('Loss')
-    plt.title('Training Loss per Epoch')
-    plt.grid(True)
-
-
-    plt.subplot(1, 2, 2)
-    plt.plot(batches_test, label='Test Batch Losses', color='orange')
-    plt.axhline(y=test_loss, color='red', linestyle='--', 
-                label=f'Avg Test Loss: {test_loss:.4f}')
-    plt.xlabel('Batch Number')
-    plt.ylabel('Loss')
-    plt.title('Test Loss per Batch')
-    plt.legend()
-    plt.grid(True)
-
-
-    plt.tight_layout()
-    plt.show()
-
-
-
-
-main_func(model)
 
 
 '''
